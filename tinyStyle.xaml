@@ -4,34 +4,44 @@
     xmlns:viewModel="clr-namespace:VivaldiUpdater.ViewModel">
     <Geometry x:Key="UpdateIconGeometry">M512 0C230.4 0 0 230.4 0 512s230.4 512 512 512 512-230.4 512-512-230.4-512-512-512z m41.344 849.728H488.128c-20.096 0-40.128-20.48-40.128-40.896S468.032 768 488.128 768h65.216c20.032 0 40.128 20.48 40.128 40.832 0 20.48-20.096 40.896-40.128 40.896z m173.952-325.952h-128v148.096c0 23.68-17.472 41.472-40.768 41.472H477.12a40.128 40.128 0 0 1-40.768-41.472V523.776H296.704c-23.232 0-40.704-17.792-40.704-35.584 0-17.728 0-41.472 17.472-53.312l197.76-225.088a55.552 55.552 0 0 1 81.472 0l197.824 225.088c11.648 11.84 17.472 35.584 17.472 53.312-5.76 17.792-23.296 35.584-40.704 35.584z</Geometry>
 
-    <!--  Theme palette defaults to the original vivid pink style; ThemeManager can switch it at runtime.  -->
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#342A30" />
-    <SolidColorBrush x:Key="TextMutedBrush" Color="#6F4A5C" />
-    <SolidColorBrush x:Key="TextSubtleBrush" Color="#75606B" />
-    <SolidColorBrush x:Key="AccentBrush" Color="#D84F72" />
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="#C93D64" />
-    <SolidColorBrush x:Key="AccentPressedBrush" Color="#AC2F54" />
-    <SolidColorBrush x:Key="AccentSoftBrush" Color="#FBE4EC" />
-    <SolidColorBrush x:Key="SuccessBrush" Color="#23845A" />
-    <SolidColorBrush x:Key="InfoBrush" Color="#5C55B8" />
-    <SolidColorBrush x:Key="WarningBrush" Color="#C56A1A" />
-    <SolidColorBrush x:Key="ErrorBrush" Color="#C5424F" />
+    <!--  Theme palette defaults to the vivid rose style; ThemeManager can switch it at runtime.  -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#3B2530" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#8C5870" />
+    <SolidColorBrush x:Key="TextSubtleBrush" Color="#A5798B" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#E14E77" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#CC3D66" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#A82F55" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#FBD9E4" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#1F8A5D" />
+    <SolidColorBrush x:Key="InfoBrush" Color="#5560C2" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#D2691E" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#D0455B" />
     <SolidColorBrush x:Key="SurfaceBrush" Color="#FCFFFFFF" />
-    <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="#F7EDF2" />
-    <SolidColorBrush x:Key="SurfaceBorderBrush" Color="#D9C3CD" />
-    <SolidColorBrush x:Key="TrackOffBrush" Color="#E9DCE2" />
-    <SolidColorBrush x:Key="TrackOnBrush" Color="#D84F72" />
+    <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="#FBE3EC" />
+    <SolidColorBrush x:Key="SurfaceBorderBrush" Color="#EFC7D7" />
+    <SolidColorBrush x:Key="TrackOffBrush" Color="#F0D8E2" />
+    <SolidColorBrush x:Key="TrackOnBrush" Color="#E14E77" />
+    <!--  Title bar sits on the accent gradient, so its own overlay brushes stay white-based.  -->
+    <SolidColorBrush x:Key="TitleForegroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TitleHoverBrush" Color="#2EFFFFFF" />
+    <SolidColorBrush x:Key="TitlePressedBrush" Color="#52FFFFFF" />
 
     <LinearGradientBrush x:Key="AppWindowBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFFDFBFC" Offset="0" />
-        <GradientStop Color="#FFF7EDF2" Offset="0.45" />
-        <GradientStop Color="#FFF0E3EA" Offset="1" />
+        <GradientStop Color="#FFFDF0F5" Offset="0" />
+        <GradientStop Color="#FFF8DBE9" Offset="0.45" />
+        <GradientStop Color="#FFF3C8DC" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFE16A89" Offset="0" />
-        <GradientStop Color="#FFD84F72" Offset="0.58" />
-        <GradientStop Color="#FFAC2F54" Offset="1" />
+        <GradientStop Color="#FFFF85A9" Offset="0" />
+        <GradientStop Color="#FFEE4F7A" Offset="0.58" />
+        <GradientStop Color="#FFC33462" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AccentGradientHoverBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFF47B9E" Offset="0" />
+        <GradientStop Color="#FFE1466F" Offset="0.58" />
+        <GradientStop Color="#FFB02C57" Offset="1" />
     </LinearGradientBrush>
 
     <Style x:Key="ComponentStatusBadgeStyle" TargetType="Border">
@@ -48,6 +58,13 @@
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="{x:Static viewModel:ComponentUpdateState.UpdateAvailable}">
                 <Setter Property="Visibility" Value="Visible" />
                 <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.35" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
             </DataTrigger>
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="{x:Static viewModel:ComponentUpdateState.Unavailable}">
                 <Setter Property="Visibility" Value="Visible" />
@@ -109,7 +126,7 @@
         </Setter>
     </Style>
     <Style x:Key="ApplePriButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+        <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="16,0" />
@@ -125,22 +142,51 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="8">
+                            CornerRadius="8"
+                            RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform />
+                            </Border.RenderTransform>
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource AccentGradientHoverBrush}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.03" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.03" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
-                            <Setter TargetName="PrimaryButtonBorder" Property="RenderTransformOrigin" Value="0.5,0.5" />
-                            <Setter TargetName="PrimaryButtonBorder" Property="RenderTransform">
-                                <Setter.Value>
-                                    <ScaleTransform ScaleX="0.97" ScaleY="0.97" />
-                                </Setter.Value>
-                            </Setter>
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.08" />
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.08" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.1" />
+                                        <DoubleAnimation Storyboard.TargetName="PrimaryButtonBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="PrimaryButtonBorder" Property="BorderBrush" Value="{DynamicResource SurfaceBrush}" />
@@ -164,6 +210,8 @@
                         <Border x:Name="Track" Width="38" Height="22" CornerRadius="11"
                                 Background="{DynamicResource TrackOffBrush}"
                                 BorderBrush="{DynamicResource SurfaceBorderBrush}" BorderThickness="1" />
+                        <Border x:Name="OnTrack" Width="38" Height="22" CornerRadius="11"
+                                Background="{DynamicResource AccentBrush}" Opacity="0" />
                         <Ellipse x:Name="Thumb" Width="14" Height="14" HorizontalAlignment="Left"
                                  VerticalAlignment="Center" Margin="8,0,0,0" Fill="White" />
                         <Border x:Name="FocusBorder" Width="44" Height="28" CornerRadius="14"
@@ -171,9 +219,37 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentBrush}" />
                             <Setter TargetName="Track" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="OnTrack" Property="Opacity" Value="1" />
                             <Setter TargetName="Thumb" Property="Margin" Value="24,0,0,0" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="OnTrack" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="0:0:0.14" />
+                                        <ThicknessAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="Margin"
+                                                            To="24,0,0,0" Duration="0:0:0.18">
+                                            <ThicknessAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </ThicknessAnimation.EasingFunction>
+                                        </ThicknessAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="OnTrack" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="0:0:0.14" />
+                                        <ThicknessAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="Margin"
+                                                            To="8,0,0,0" Duration="0:0:0.18">
+                                            <ThicknessAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </ThicknessAnimation.EasingFunction>
+                                        </ThicknessAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="FocusBorder" Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
@@ -317,7 +393,7 @@
                             Focusable="False"
                             IsOpen="{TemplateBinding IsDropDownOpen}"
                             Placement="Bottom"
-                            PopupAnimation="Slide">
+                            PopupAnimation="Fade">
                             <Border
                                 MinWidth="{TemplateBinding ActualWidth}"
                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
@@ -428,10 +504,10 @@
 
     <!--  Apple PasswordBox Style  -->
     <Style x:Key="ApplePasswordBoxStyle" TargetType="PasswordBox">
-        <Setter Property="Background" Value="White" />
-        <Setter Property="BorderBrush" Value="#E0E0E0" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="#333333" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Padding" Value="8,5" />
         <Setter Property="Margin" Value="5" />
@@ -476,7 +552,7 @@
 
     <!--  Apple CheckBox Style  -->
     <Style x:Key="AppleCheckBoxStyle" TargetType="CheckBox">
-        <Setter Property="Foreground" Value="#333333" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Margin" Value="5" />
         <Setter Property="Template">
@@ -494,8 +570,8 @@
                             Width="18"
                             Height="18"
                             Margin="0,0,8,0"
-                            Background="White"
-                            BorderBrush="#E0E0E0"
+                            Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource SurfaceBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="3">
                             <Border.Effect>
@@ -530,8 +606,8 @@
                             <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter TargetName="CheckBorder" Property="Background" Value="#D9CAD3" />
-                            <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#D9CAD3" />
+                            <Setter TargetName="CheckBorder" Property="Background" Value="{DynamicResource TrackOffBrush}" />
+                            <Setter TargetName="CheckBorder" Property="BorderBrush" Value="{DynamicResource TrackOffBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

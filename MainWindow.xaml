@@ -9,6 +9,25 @@
         Loaded="MainWindow_OnLoaded" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.25" />
+                    <DoubleAnimation Storyboard.TargetName="RootCard" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].Y"
+                                     From="16" To="0" Duration="0:0:0.32">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="RootCard" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].ScaleX"
+                                     From="0.98" To="1" Duration="0:0:0.32" />
+                    <DoubleAnimation Storyboard.TargetName="RootCard" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].ScaleY"
+                                     From="0.98" To="1" Duration="0:0:0.32" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -19,7 +38,7 @@
                 <Setter Property="Width" Value="32" />
                 <Setter Property="Height" Value="32" />
                 <Setter Property="Margin" Value="2,0,0,0" />
-                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TitleForegroundBrush}" />
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="Template">
@@ -31,14 +50,14 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="HitArea" Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
-                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                                    <Setter TargetName="HitArea" Property="Background" Value="{DynamicResource TitleHoverBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TitleForegroundBrush}" />
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
-                                    <Setter TargetName="HitArea" Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                                    <Setter TargetName="HitArea" Property="Background" Value="{DynamicResource TitlePressedBrush}" />
                                 </Trigger>
                                 <Trigger Property="IsKeyboardFocused" Value="True">
-                                    <Setter TargetName="HitArea" Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
+                                    <Setter TargetName="HitArea" Property="BorderBrush" Value="{DynamicResource TitlePressedBrush}" />
                                 </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter Property="Opacity" Value="0.45" />
@@ -65,7 +84,7 @@
                 <Setter Property="MinHeight" Value="41" />
                 <Setter Property="Padding" Value="2,4" />
                 <Setter Property="BorderThickness" Value="0,0,0,1" />
-                <Setter Property="BorderBrush" Value="{DynamicResource SurfaceSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorderBrush}" />
             </Style>
 
             <Style x:Key="SettingLabel" TargetType="TextBlock">
@@ -83,8 +102,14 @@
         </ResourceDictionary>
     </Window.Resources>
 
-    <Border Margin="6" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}"
-            BorderThickness="1" CornerRadius="16">
+    <Border x:Name="RootCard" Margin="6" Background="{DynamicResource AppWindowBackgroundBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}"
+            BorderThickness="1" CornerRadius="16" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform />
+                <TranslateTransform />
+            </TransformGroup>
+        </Border.RenderTransform>
         <Border.Effect>
             <DropShadowEffect BlurRadius="12" Opacity="0.16" ShadowDepth="2" Color="#342A30" />
         </Border.Effect>
@@ -95,50 +120,54 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <DockPanel Margin="20,0,12,0" Background="Transparent" MouseLeftButtonDown="HandleDrag">
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Width="Auto" MinWidth="32" Command="{Binding ManualUpdateAppCommand}"
-                            AutomationProperties.Name="{Binding AppUpdateNotifyText}"
-                            ToolTip="{Binding AppUpdateNotifyText}">
-                        <Button.Style>
-                            <Style TargetType="Button" BasedOn="{StaticResource TitleButton}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ShowAppUpdateAction}" Value="True">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                        <StackPanel Margin="6,0" Orientation="Horizontal">
-                            <Path Width="14" Height="14" Stretch="Uniform" Data="{StaticResource UpdateIconGeometry}"
-                                  Fill="{DynamicResource WarningBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="5,0,0,0" VerticalAlignment="Center" FontSize="12"
-                                       AutomationProperties.LiveSetting="Polite" Text="{Binding AppUpdateButtonText}" />
-                        </StackPanel>
-                    </Button>
-                    <Button Command="{Binding ConfigureProxyCommand}" Style="{StaticResource TitleButton}"
-                            AutomationProperties.Name="{Binding LocalizedProxySettingsLabel}"
-                            ToolTip="{Binding LocalizedProxySettingsLabel}">
-                        <Path Data="M1,8 A7,7 0 1 1 15,8 A7,7 0 1 1 1,8 M1,8 H15 M8,1 C4,4 4,12 8,15 M8,1 C12,4 12,12 8,15"
-                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                    </Button>
-                    <Button Click="MinimizeButton_OnClick" Style="{StaticResource TitleButton}"
-                            AutomationProperties.Name="{Binding LocalizedMinimizeLabel}"
-                            ToolTip="{Binding LocalizedMinimizeLabel}">
-                        <Path Data="M0,0 H10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                    </Button>
-                    <Button Click="CloseButton_OnClick" Style="{StaticResource TitleButton}"
-                            AutomationProperties.Name="{Binding LocalizedCloseLabel}" ToolTip="{Binding LocalizedCloseLabel}">
-                        <Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                    </Button>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Text="Vivaldi Updater" />
-                    <TextBlock Margin="10,1,0,0" Style="{StaticResource VersionText}"
-                               Text="{Binding AppVersion, StringFormat=v{0}}" />
-                </StackPanel>
-            </DockPanel>
+            <Border Grid.Row="0" Margin="-1,-1,-1,0" Background="{DynamicResource AccentGradientBrush}" CornerRadius="15,15,0,0">
+                <DockPanel Margin="20,0,12,0" Background="Transparent" MouseLeftButtonDown="HandleDrag">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Width="Auto" MinWidth="32" Command="{Binding ManualUpdateAppCommand}"
+                                AutomationProperties.Name="{Binding AppUpdateNotifyText}"
+                                ToolTip="{Binding AppUpdateNotifyText}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource TitleButton}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ShowAppUpdateAction}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Margin="6,0" Orientation="Horizontal">
+                                <Path Width="14" Height="14" Stretch="Uniform" Data="{StaticResource UpdateIconGeometry}"
+                                      Fill="{DynamicResource TitleForegroundBrush}" VerticalAlignment="Center" />
+                                <TextBlock Margin="5,0,0,0" VerticalAlignment="Center" FontSize="12"
+                                           AutomationProperties.LiveSetting="Polite" Text="{Binding AppUpdateButtonText}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding ConfigureProxyCommand}" Style="{StaticResource TitleButton}"
+                                AutomationProperties.Name="{Binding LocalizedProxySettingsLabel}"
+                                ToolTip="{Binding LocalizedProxySettingsLabel}">
+                            <Path Data="M1,8 A7,7 0 1 1 15,8 A7,7 0 1 1 1,8 M1,8 H15 M8,1 C4,4 4,12 8,15 M8,1 C12,4 12,12 8,15"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Click="MinimizeButton_OnClick" Style="{StaticResource TitleButton}"
+                                AutomationProperties.Name="{Binding LocalizedMinimizeLabel}"
+                                ToolTip="{Binding LocalizedMinimizeLabel}">
+                            <Path Data="M0,0 H10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Click="CloseButton_OnClick" Style="{StaticResource TitleButton}"
+                                AutomationProperties.Name="{Binding LocalizedCloseLabel}" ToolTip="{Binding LocalizedCloseLabel}">
+                            <Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Text="Vivaldi Updater"
+                                   Foreground="{DynamicResource TitleForegroundBrush}" />
+                        <TextBlock Margin="10,1,0,0" Style="{StaticResource VersionText}" Opacity="0.82"
+                                   Foreground="{DynamicResource TitleForegroundBrush}"
+                                   Text="{Binding AppVersion, StringFormat=v{0}}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
 
             <Grid Grid.Row="1" Margin="20,0">
                 <Grid.RowDefinitions>
@@ -146,7 +175,8 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="0,4">
+                <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                        BorderThickness="1" CornerRadius="10" Padding="0,4">
                     <StackPanel>
                     <Grid Style="{StaticResource ComponentRow}">
                         <Grid.ColumnDefinitions>
@@ -339,7 +369,8 @@
 
             <StackPanel Grid.Row="2" Margin="20,8,20,16">
                 <Border Margin="0,0,0,10" Padding="12,10" CornerRadius="8"
-                        Background="{DynamicResource SurfaceSecondaryBrush}" Visibility="{Binding ShowUpdateProcessBar}">
+                        Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                        BorderThickness="1" Visibility="{Binding ShowUpdateProcessBar}">
                     <StackPanel>
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0"

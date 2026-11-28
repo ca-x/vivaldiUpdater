@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using VivaldiUpdater.Helpers;
 using VivaldiUpdater.Model;
 using VivaldiUpdater.ViewModel;
 
@@ -21,7 +22,10 @@ namespace VivaldiUpdater
             AppSettings.ApplyLanguage();
             
             InitializeComponent();
-            
+
+            // Follow the theme selected in the main window instead of the pink defaults
+            ThemeManager.ApplyTheme(Resources, ThemeManager.NormalizeTheme(AppSettings.Theme));
+
             _viewModel = new ProxyConfigViewModel();
             DataContext = _viewModel;
             

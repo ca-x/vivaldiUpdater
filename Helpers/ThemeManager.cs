@@ -33,48 +33,56 @@ namespace VivaldiUpdater.Helpers
 
         private static void ApplyPinkTheme(ResourceDictionary resources)
         {
-            SetBrush(resources, "TextPrimaryBrush", "#342A30");
-            SetBrush(resources, "TextMutedBrush", "#6F4A5C");
-            SetBrush(resources, "TextSubtleBrush", "#75606B");
-            SetBrush(resources, "AccentBrush", "#D84F72");
-            SetBrush(resources, "AccentHoverBrush", "#C93D64");
-            SetBrush(resources, "AccentPressedBrush", "#AC2F54");
-            SetBrush(resources, "AccentSoftBrush", "#FBE4EC");
-            SetBrush(resources, "SuccessBrush", "#23845A");
-            SetBrush(resources, "InfoBrush", "#5C55B8");
-            SetBrush(resources, "WarningBrush", "#C56A1A");
-            SetBrush(resources, "ErrorBrush", "#C5424F");
+            SetBrush(resources, "TextPrimaryBrush", "#3B2530");
+            SetBrush(resources, "TextMutedBrush", "#8C5870");
+            SetBrush(resources, "TextSubtleBrush", "#A5798B");
+            SetBrush(resources, "AccentBrush", "#E14E77");
+            SetBrush(resources, "AccentHoverBrush", "#CC3D66");
+            SetBrush(resources, "AccentPressedBrush", "#A82F55");
+            SetBrush(resources, "AccentSoftBrush", "#FBD9E4");
+            SetBrush(resources, "SuccessBrush", "#1F8A5D");
+            SetBrush(resources, "InfoBrush", "#5560C2");
+            SetBrush(resources, "WarningBrush", "#D2691E");
+            SetBrush(resources, "ErrorBrush", "#D0455B");
             SetBrush(resources, "SurfaceBrush", "#FCFFFFFF");
-            SetBrush(resources, "SurfaceSecondaryBrush", "#F7EDF2");
-            SetBrush(resources, "SurfaceBorderBrush", "#D9C3CD");
-            SetBrush(resources, "TrackOffBrush", "#E9DCE2");
-            SetBrush(resources, "TrackOnBrush", "#D84F72");
+            SetBrush(resources, "SurfaceSecondaryBrush", "#FBE3EC");
+            SetBrush(resources, "SurfaceBorderBrush", "#EFC7D7");
+            SetBrush(resources, "TrackOffBrush", "#F0D8E2");
+            SetBrush(resources, "TrackOnBrush", "#E14E77");
+            SetBrush(resources, "TitleForegroundBrush", "#FFFFFF");
+            SetBrush(resources, "TitleHoverBrush", "#2EFFFFFF");
+            SetBrush(resources, "TitlePressedBrush", "#52FFFFFF");
 
-            SetGradient(resources, "AppWindowBackgroundBrush", "#FFFDFBFC", "#FFF7EDF2", "#FFF0E3EA");
-            SetGradient(resources, "AccentGradientBrush", "#FFE16A89", "#FFD84F72", "#FFAC2F54");
+            SetGradient(resources, "AppWindowBackgroundBrush", "#FFFDF0F5", "#FFF8DBE9", "#FFF3C8DC");
+            SetGradient(resources, "AccentGradientBrush", "#FFFF85A9", "#FFEE4F7A", "#FFC33462");
+            SetGradient(resources, "AccentGradientHoverBrush", "#FFF47B9E", "#FFE1466F", "#FFB02C57");
         }
 
         private static void ApplyNintendoTheme(ResourceDictionary resources)
         {
-            SetBrush(resources, "TextPrimaryBrush", "#202124");
-            SetBrush(resources, "TextMutedBrush", "#4B5563");
-            SetBrush(resources, "TextSubtleBrush", "#606A78");
+            SetBrush(resources, "TextPrimaryBrush", "#2A2024");
+            SetBrush(resources, "TextMutedBrush", "#7C5450");
+            SetBrush(resources, "TextSubtleBrush", "#9A716D");
             SetBrush(resources, "AccentBrush", "#E60012");
-            SetBrush(resources, "AccentHoverBrush", "#CC0010");
-            SetBrush(resources, "AccentPressedBrush", "#A8000D");
-            SetBrush(resources, "AccentSoftBrush", "#FFE8EA");
+            SetBrush(resources, "AccentHoverBrush", "#CE000F");
+            SetBrush(resources, "AccentPressedBrush", "#A3000B");
+            SetBrush(resources, "AccentSoftBrush", "#FBD8D9");
             SetBrush(resources, "SuccessBrush", "#008C45");
             SetBrush(resources, "InfoBrush", "#007AA8");
             SetBrush(resources, "WarningBrush", "#C65300");
             SetBrush(resources, "ErrorBrush", "#B3261E");
             SetBrush(resources, "SurfaceBrush", "#FCFFFFFF");
-            SetBrush(resources, "SurfaceSecondaryBrush", "#F4F4F5");
-            SetBrush(resources, "SurfaceBorderBrush", "#D1D5DB");
-            SetBrush(resources, "TrackOffBrush", "#E5E7EB");
+            SetBrush(resources, "SurfaceSecondaryBrush", "#FAE9E7");
+            SetBrush(resources, "SurfaceBorderBrush", "#EFC6C2");
+            SetBrush(resources, "TrackOffBrush", "#F1D9D6");
             SetBrush(resources, "TrackOnBrush", "#E60012");
+            SetBrush(resources, "TitleForegroundBrush", "#FFFFFF");
+            SetBrush(resources, "TitleHoverBrush", "#2EFFFFFF");
+            SetBrush(resources, "TitlePressedBrush", "#52FFFFFF");
 
-            SetGradient(resources, "AppWindowBackgroundBrush", "#FFFDFDFD", "#FFF5F5F5", "#FFFFECEE");
-            SetGradient(resources, "AccentGradientBrush", "#FFFF2635", "#FFE60012", "#FFA8000D");
+            SetGradient(resources, "AppWindowBackgroundBrush", "#FFFFF7F4", "#FFFDE7E3", "#FFFAD2CB");
+            SetGradient(resources, "AccentGradientBrush", "#FFFF5C4D", "#FFE92619", "#FFB30D04");
+            SetGradient(resources, "AccentGradientHoverBrush", "#FFE6463A", "#FFD71C10", "#FF9A0900");
         }
 
         private static void SetBrush(ResourceDictionary resources, string key, string color)

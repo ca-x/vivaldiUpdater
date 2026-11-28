@@ -7,10 +7,32 @@
     Title="{Binding LocalizedProxyConfigTitle}"
     AllowsTransparency="True"
     Background="Transparent"
+    Foreground="{DynamicResource TextPrimaryBrush}"
     ResizeMode="NoResize"
     WindowStartupLocation="Manual"
     WindowStyle="None"
     mc:Ignorable="d">
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="DialogCard" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="0.92" To="1" Duration="0:0:0.24">
+                        <DoubleAnimation.EasingFunction>
+                            <BackEase Amplitude="0.4" EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="DialogCard" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="0.92" To="1" Duration="0:0:0.24">
+                        <DoubleAnimation.EasingFunction>
+                            <BackEase Amplitude="0.4" EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -23,14 +45,21 @@
         Background="#80000000"
         CornerRadius="20"
         MouseLeftButtonDown="Overlay_MouseLeftButtonDown">
-        <!--  Main content card  -->
+        <!--  Main content card, themed to match the main window  -->
         <Border
+            x:Name="DialogCard"
             Width="360"
             MinHeight="420"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#EFD6F3"
-            CornerRadius="15">
+            Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource SurfaceBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="15"
+            RenderTransformOrigin="0.5,0.5">
+            <Border.RenderTransform>
+                <ScaleTransform />
+            </Border.RenderTransform>
             <Border.Effect>
                 <DropShadowEffect
                     BlurRadius="20"
@@ -46,10 +75,10 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <!--  Title Bar  -->
+                <!--  Title Bar on the accent gradient, matching the main window title bar  -->
                 <Border
                     Grid.Row="0"
-                    Background="#F5798B"
+                    Background="{DynamicResource AccentGradientBrush}"
                     CornerRadius="15,15,0,0">
                     <Grid MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                         <TextBlock
@@ -57,7 +86,7 @@
                             VerticalAlignment="Center"
                             FontSize="14"
                             FontWeight="Bold"
-                            Foreground="White"
+                            Foreground="{DynamicResource TitleForegroundBrush}"
                             Text="{Binding LocalizedProxyConfigTitleWithEnglish}" />
                         <Button
                             Width="30"
@@ -71,7 +100,7 @@
                             Cursor="Hand"
                             FontSize="18"
                             FontWeight="Bold"
-                            Foreground="White">
+                            Foreground="{DynamicResource TitleForegroundBrush}">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Template">
@@ -82,7 +111,10 @@
                                                 </Border>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="#FF1493" />
+                                                        <Setter Property="Background" Value="{DynamicResource TitleHoverBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource TitlePressedBrush}" />
                                                     </Trigger>
                                                 </ControlTemplate.Triggers>
                                             </ControlTemplate>
