@@ -51,9 +51,14 @@ namespace VivaldiUpdater.ViewModel
     public class MainViewModel : INotifyPropertyChanged
     {
         private readonly AppSettings _appSettings;
+        private readonly bool _autoUpdateOnLaunch;
+        private readonly bool _autoExitOnFinish;
 
         public MainViewModel()
         {
+            var launchOptions = LaunchOptions.Parse(Environment.GetCommandLineArgs());
+            _autoUpdateOnLaunch = launchOptions.AutoUpdate;
+            _autoExitOnFinish = launchOptions.AutoExit;
             _appSettings = AppSettings.Load();
             _useMirrorAddress = _appSettings.UseMirrorAddress;  // 直接设置字段，避免触发setter
             _selectedLanguage = _appSettings.Language;         // 直接设置字段，避免触发setter
@@ -1016,6 +1021,10 @@ private bool UpdateVivaldiPlusUI(string installedVersion)
                 _applyingChanges = false;
                 IsDownloadIndeterminate = false;
                 RefreshComponentsAction();
+                if (_autoExitOnFinish)
+                {
+                    ShutdownQuietly();
+                }
             }
         }
 
@@ -1211,11 +1220,7 @@ private bool UpdateVivaldiPlusUI(string installedVersion)
                 var currentExe = Path.Combine(currentDir, "VivaldiUpdater.exe");
                 SelfUpdateFiles.Apply(sourceDir, currentDir, () =>
                 {
-                    using (var process = Process.Start(new ProcessStartInfo(currentExe)
-                    {
-                        UseShellExecute = false,
-                        WorkingDirectory = currentDir
-                    }))
+                    using (var process = Process.Start(BuildRelaunchStartInfo(currentExe, currentDir)))
                     {
                         if (process == null)
                         {
@@ -1250,6 +1255,24 @@ private bool UpdateVivaldiPlusUI(string installedVersion)
         }
 
         
+
+        /// <summary>
+        /// Builds the start info for relaunching after a self-update, keeping the
+        /// original command line switches (e.g. --auto-update --auto-exit) alive
+        /// in the restarted instance.
+        /// </summary>
+        private static ProcessStartInfo BuildRelaunchStartInfo(string exePath, string workingDir)
+        {
+            var args = Environment.GetCommandLineArgs()
+                .Skip(1)
+                .Select(a => "\"" + (a ?? string.Empty).Replace("\"", "\\\"") + "\"");
+            return new ProcessStartInfo(exePath)
+            {
+                UseShellExecute = false,
+                WorkingDirectory = workingDir,
+                Arguments = string.Join(" ", args)
+            };
+        }
 
         private static (string InstalledVivaldi, string VivaldiArch, string InstalledVivaldiPlus, string VivaldiPlusArch
             ) CheckInstalledInfo(string AppDir)
@@ -1547,7 +1570,52 @@ else
             {
                 IsDownloadIndeterminate = false;
                 RefreshComponentsAction();
+                if (_autoExitOnFinish)
+                {
+                    ShutdownQuietly();
+                }
             }
+        }
+
+        /// <summary>
+        /// Runs the behavior requested through command line switches once the
+        /// startup status check has settled: install pending updates and/or exit.
+        /// </summary>
+        public void RunLaunchAutomation()
+        {
+            if (_autoUpdateOnLaunch)
+            {
+                if (CanApplyChanges)
+                {
+                    // Covers Vivaldi / Vivaldi++ installs and updates, and chains
+                    // into the updater self-update when one is available
+                    ApplyCommand.Execute(null);
+                    return;
+                }
+
+                if (EnableAppUpdate && IsAppUpdateAvailable)
+                {
+                    // Components are current but the updater itself has a new release
+                    ManualUpdateAppCommand.Execute(null);
+                    return;
+                }
+            }
+
+            if (_autoExitOnFinish)
+            {
+                ShutdownQuietly();
+            }
+        }
+
+        private void ShutdownQuietly()
+        {
+            var app = Application.Current;
+            if (app == null)
+            {
+                return;
+            }
+
+            app.Dispatcher.BeginInvoke(new Action(app.Shutdown));
         }
     }
 

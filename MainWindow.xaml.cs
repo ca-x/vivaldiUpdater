@@ -48,6 +48,7 @@ namespace VivaldiUpdater
             if (DataContext is MainViewModel mm)
             {
                 await mm.InitializeStatusAsync(mm.UpdateContext);
+                mm.RunLaunchAutomation();
             }
         }
     }

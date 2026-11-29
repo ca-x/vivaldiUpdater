@@ -14,6 +14,17 @@
 
 Version checks and downloads have separate proxy options. With the version-check proxy enabled, the updater tries it first and retries directly if the proxy connection fails.
 
+### Command line options
+
+The updater can run unattended, which makes it usable in scripts and scheduled tasks:
+
+| Option | Effect |
+| --- | --- |
+| `--auto-update` | Right after the startup check, installs pending Vivaldi / Vivaldi++ / updater updates automatically, honoring the toggles in the interface. |
+| `--auto-exit` | Exits automatically once the update run finishes, or right after the startup check when there is nothing to do. |
+
+Example for a scheduled task: `VivaldiUpdater.exe --auto-update --auto-exit`. Switches accept `-`, `--` and `/` prefixes, matching is case-insensitive, and unknown switches are ignored. When the updater updates itself, the restarted instance keeps the original switches, so an automated run completes end to end.
+
 ## Publishing a release
 
 1. In `Properties/AssemblyInfo.cs`, bump `AssemblyVersion` and `AssemblyFileVersion` to the same four-part version, higher than the latest stable release. Commit the version bump.
